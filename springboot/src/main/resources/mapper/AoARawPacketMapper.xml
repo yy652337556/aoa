@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.aoa.mapper.AoARawPacketMapper">
+
+    <insert id="insert" parameterType="com.example.aoa.entity.pojo.AoARawPacket" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO aoa_raw_packet (
+            packet_id,
+            timestamp_ms,
+            channel_freq_hz,
+            antenna_count,
+            array_type,
+            antenna_spacing_m,
+            radius_m,
+            raw_json
+        ) VALUES (
+                     #{packetId},
+                     #{timestampMs},
+                     #{channelFreqHz},
+                     #{antennaCount},
+                     #{arrayType},
+                     #{antennaSpacingM},
+                     #{radiusM},
+                     #{rawJson}
+                 )
+    </insert>
+
+</mapper>

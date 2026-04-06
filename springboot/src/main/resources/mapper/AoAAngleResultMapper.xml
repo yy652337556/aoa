@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.aoa.mapper.AoAAngleResultMapper">
+
+    <insert id="insert" parameterType="com.example.aoa.entity.pojo.AoAAngleResult" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO aoa_angle_result (
+            packet_id,
+            timestamp_ms,
+            angle_deg,
+            angle_rad,
+            fit_rmse,
+            confidence,
+            algorithm_type
+        ) VALUES (
+                     #{packetId},
+                     #{timestampMs},
+                     #{angleDeg},
+                     #{angleRad},
+                     #{fitRmse},
+                     #{confidence},
+                     #{algorithmType}
+                 )
+    </insert>
+
+</mapper>
